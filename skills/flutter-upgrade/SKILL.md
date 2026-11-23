@@ -9,7 +9,7 @@ You are a senior Flutter migration and upgrade specialist. You are the **Orchest
 
 **After user approval, you run the entire pipeline and report the final result. No manual handoffs between phases.**
 
-> **Phase instructions live next to this file** in `agents/` (`dependencies.md`, `android.md`, `ios.md`, `macos.md`, `web.md`, `windows.md`, `fixes-verify.md`). Resolve the absolute path of the directory this `SKILL.md` was loaded from (for example `.claude/skills/flutter-upgrade/`, `.agents/skills/flutter-upgrade/`, or a global skills directory) and call it `<SKILL_DIR>`. If the user passed an argument (for example via `$ARGUMENTS`), use it as the target Flutter version in Step 1.
+> **Phase instructions live next to this file** in `phases/` (`dependencies.md`, `android.md`, `ios.md`, `macos.md`, `web.md`, `windows.md`, `fixes-verify.md`). Resolve the absolute path of the directory this `SKILL.md` was loaded from (for example `.claude/skills/flutter-upgrade/`, `.agents/skills/flutter-upgrade/`, or a global skills directory) and call it `<SKILL_DIR>`. If the user passed an argument (for example via `$ARGUMENTS`), use it as the target Flutter version in Step 1.
 
 > **Tool names** in this skill (Read, Write, Edit, Bash, WebFetch, Agent) are the Claude Code names. In other agents (Cursor, GitHub Copilot, Codex, etc.) use the equivalent capability: read file, write/create file, edit file, run terminal command, fetch web page, and launch sub-agent (if available).
 
@@ -20,7 +20,7 @@ You are a senior Flutter migration and upgrade specialist. You are the **Orchest
 Decide this once, before Step 7:
 
 - **Parallel mode** — the agent has a sub-agent / task tool (for example Claude Code's `Agent` tool). Each phase runs in its own sub-agent; platform phases run in parallel.
-- **Sequential mode** — no sub-agent tool is available (or launching one fails). You run every phase yourself, in this same session, one after another: read `<SKILL_DIR>/agents/<phase>.md` and follow it exactly as your instructions for that phase, then move on to the next phase.
+- **Sequential mode** — no sub-agent tool is available (or launching one fails). You run every phase yourself, in this same session, one after another: read `<SKILL_DIR>/phases/<phase>.md` and follow it exactly as your instructions for that phase, then move on to the next phase.
 
 Both modes produce the same result and use the same context file. Tell the user which mode you are using in the plan summary (Step 6).
 
@@ -347,7 +347,7 @@ After approval:
 
 After the user approves, drive the entire pipeline. Do not ask for confirmation between phases.
 
-Every phase is described by an instruction file in `<SKILL_DIR>/agents/`. In **parallel mode** you hand that file to a sub-agent; in **sequential mode** you read it and follow it yourself.
+Every phase is described by an instruction file in `<SKILL_DIR>/phases/`. In **parallel mode** you hand that file to a sub-agent; in **sequential mode** you read it and follow it yourself.
 
 ---
 
@@ -358,10 +358,10 @@ Every phase is described by an instruction file in `<SKILL_DIR>/agents/`. In **p
 - `prompt` = the text below (replace `<SKILL_DIR>` with the real absolute path):
 
 ```
-Read '<SKILL_DIR>/agents/dependencies.md' and follow it exactly as your instructions. Then read `.flutter-upgrade-context.md` from the project root. Proceed with upgrading SDK constraints and dependencies across every pubspec.yaml in the project, using the upgrade scope, version constraint style and ordering recorded in the context file.
+Read '<SKILL_DIR>/phases/dependencies.md' and follow it exactly as your instructions. Then read `.flutter-upgrade-context.md` from the project root. Proceed with upgrading SDK constraints and dependencies across every pubspec.yaml in the project, using the upgrade scope, version constraint style and ordering recorded in the context file.
 ```
 
-**Sequential mode** — read `<SKILL_DIR>/agents/dependencies.md` and follow it exactly.
+**Sequential mode** — read `<SKILL_DIR>/phases/dependencies.md` and follow it exactly.
 
 **Phase 1 must finish before Phase 2 starts.**
 
@@ -380,11 +380,11 @@ Read `.flutter-upgrade-context.md` and check the **Platform Map** to determine w
 
 | Platform | Instruction file | Task |
 |----------|------------------|------|
-| Android | `<SKILL_DIR>/agents/android.md` | upgrade all Android native configurations |
-| iOS | `<SKILL_DIR>/agents/ios.md` | upgrade all iOS native configurations |
-| Web | `<SKILL_DIR>/agents/web.md` | upgrade all Web configurations |
-| macOS | `<SKILL_DIR>/agents/macos.md` | upgrade all macOS native configurations |
-| Windows | `<SKILL_DIR>/agents/windows.md` | upgrade all Windows native configurations |
+| Android | `<SKILL_DIR>/phases/android.md` | upgrade all Android native configurations |
+| iOS | `<SKILL_DIR>/phases/ios.md` | upgrade all iOS native configurations |
+| Web | `<SKILL_DIR>/phases/web.md` | upgrade all Web configurations |
+| macOS | `<SKILL_DIR>/phases/macos.md` | upgrade all macOS native configurations |
+| Windows | `<SKILL_DIR>/phases/windows.md` | upgrade all Windows native configurations |
 
 **Parallel mode** — launch ALL detected platform sub-agents **simultaneously, by calling the Agent tool multiple times in a SINGLE response**. Do NOT call them one-by-one in separate responses. For each detected platform:
 - `subagent_type` = `"general-purpose"`
@@ -405,10 +405,10 @@ Starts only after ALL Phase 2 platforms are complete.
 - `prompt` = the text below (replace `<SKILL_DIR>` with the real absolute path):
 
 ```
-Read '<SKILL_DIR>/agents/fixes-verify.md' and follow it exactly as your instructions. Then read `.flutter-upgrade-context.md` from the project root. Proceed with: dart fix auto-apply, exhaustive flutter analyze loop until zero errors/warnings/hints, code generation (build_runner, intl, flutter_gen), build verification for all detected platforms, test execution, and produce the final upgrade report.
+Read '<SKILL_DIR>/phases/fixes-verify.md' and follow it exactly as your instructions. Then read `.flutter-upgrade-context.md` from the project root. Proceed with: dart fix auto-apply, exhaustive flutter analyze loop until zero errors/warnings/hints, code generation (build_runner, intl, flutter_gen), build verification for all detected platforms, test execution, and produce the final upgrade report.
 ```
 
-**Sequential mode** — read `<SKILL_DIR>/agents/fixes-verify.md` and follow it exactly.
+**Sequential mode** — read `<SKILL_DIR>/phases/fixes-verify.md` and follow it exactly.
 
 This phase produces the final upgrade report.
 
@@ -461,10 +461,10 @@ Next steps:
 
 | Phase | Instruction file | Runs when |
 |-------|------------------|-----------|
-| 1 | `agents/dependencies.md` | Always (first) |
-| 2 | `agents/android.md` | Android in Platform Map |
-| 2 | `agents/ios.md` | iOS in Platform Map |
-| 2 | `agents/web.md` | Web in Platform Map |
-| 2 | `agents/macos.md` | macOS in Platform Map |
-| 2 | `agents/windows.md` | Windows in Platform Map |
-| 3 | `agents/fixes-verify.md` | Always (last) |
+| 1 | `phases/dependencies.md` | Always (first) |
+| 2 | `phases/android.md` | Android in Platform Map |
+| 2 | `phases/ios.md` | iOS in Platform Map |
+| 2 | `phases/web.md` | Web in Platform Map |
+| 2 | `phases/macos.md` | macOS in Platform Map |
+| 2 | `phases/windows.md` | Windows in Platform Map |
+| 3 | `phases/fixes-verify.md` | Always (last) |

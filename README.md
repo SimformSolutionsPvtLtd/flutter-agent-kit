@@ -109,7 +109,7 @@ Without `--agent`, it prints the skill as a prompt you can paste into any agent.
 <details>
 <summary>Manual install (no Node.js)</summary>
 
-Copy the whole `skills/flutter-upgrade/` folder — including `agents/` — into your agent's skills directory:
+Copy the whole `skills/flutter-upgrade/` folder — including `phases/` — into your agent's skills directory:
 
 ```bash
 git clone https://github.com/SimformSolutionsPvtLtd/flutter-upgrade-skill.git
@@ -185,7 +185,7 @@ git branch -D flutter-upgrade/<version>
 | Mode | When | How |
 |---|---|---|
 | **Parallel** | The agent can launch sub-agents (for example Claude Code) | Each phase runs in its own sub-agent; platform phases run at the same time |
-| **Sequential** | No sub-agent support | The agent reads each phase file in `agents/` and runs the phases one after another in the same session |
+| **Sequential** | No sub-agent support | The agent reads each phase file in `phases/` and runs the phases one after another in the same session |
 
 Both modes produce the same result and share the same context file. The plan tells you which mode is in use.
 
@@ -195,7 +195,7 @@ Both modes produce the same result and share the same context file. The plan tel
 skills/
   flutter-upgrade/
     SKILL.md              orchestrator: discovery, plan, approval, pipeline
-    agents/
+    phases/
       dependencies.md     Phase 1
       android.md          Phase 2
       ios.md              Phase 2
