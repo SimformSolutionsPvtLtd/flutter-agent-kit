@@ -17,6 +17,7 @@ Skills work with **Claude Code, Cursor, GitHub Copilot, Codex** and other agents
 | Skill | What it does |
 |---|---|
 | [flutter-upgrade](skills/flutter-upgrade) | Upgrades a Flutter project to a new Flutter / Dart version: dependencies, Android / iOS / Web / macOS / Windows config, deprecated APIs, builds and tests. Asks for approval before changing anything. |
+| [flutter-unused-audit](skills/flutter-unused-audit) | Finds unused Dart files, code, assets, packages and l10n keys in a Flutter project, reports each with a confidence level, and deletes files, assets and packages only after you approve. |
 
 ### Agents
 
