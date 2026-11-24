@@ -1,4 +1,4 @@
-# Flutter Skills & Agents
+# Flutter Agent Kit
 
 Open-source agent skills and custom agents for Flutter development, from [Simform](https://github.com/SimformSolutionsPvtLtd). We publish one at a time.
 
@@ -31,13 +31,13 @@ Open the skill's folder above and follow its README for requirements, install, u
 Skills install with the [`skills` CLI](https://github.com/vercel-labs/skills), run from your Flutter project's root folder:
 
 ```bash
-npx skills add SimformSolutionsPvtLtd/flutter-upgrade-skill --skill <skill-name>
+npx skills add SimformSolutionsPvtLtd/flutter-agent-kit --skill <skill-name>
 ```
 
 To install **every skill** in this repository at once, for Claude Code:
 
 ```bash
-npx skills add SimformSolutionsPvtLtd/flutter-upgrade-skill --skill '*' -a claude-code -y
+npx skills add SimformSolutionsPvtLtd/flutter-agent-kit --skill '*' -a claude-code -y
 ```
 
 Use `-a cursor`, `-a github-copilot` or `-a codex` for other agents (repeat `-a` for several), and add `--global` to install for all your projects instead of the current one. Agents in [`agents/`](agents) are not installed by this command.
@@ -45,7 +45,7 @@ Use `-a cursor`, `-a github-copilot` or `-a codex` for other agents (repeat `-a`
 To see every skill in this repository first:
 
 ```bash
-npx skills add SimformSolutionsPvtLtd/flutter-upgrade-skill --list
+npx skills add SimformSolutionsPvtLtd/flutter-agent-kit --list
 ```
 
 ## Adding a new skill or agent
