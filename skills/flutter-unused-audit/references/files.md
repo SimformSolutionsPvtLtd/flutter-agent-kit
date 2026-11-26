@@ -4,7 +4,7 @@ Finds `lib/` Dart files that nothing reachable imports. Run from the **workspace
 
 ## How it decides
 
-- **Graph**: every `import`, `export`, `part`, `part of` and conditional-import (`if (...) 'x.dart'`) URI in every Dart file (generated and `test/` included) becomes an edge. `package:<name>/x` resolves through the `name:` in each `pubspec.yaml`; relative URIs resolve against the importing file (inside `lib/`, extra `../` segments are clamped at the package's `lib/` folder, exactly as Dart does, so `lib/a/b/c.dart` importing `../../../x.dart` means `lib/x.dart`); `dart:` and external packages are ignored.
+- **Graph**: every `import`, `export`, `part` and conditional-import (`if (...) 'x.dart'`) URI in every Dart file (generated and `test/` included) becomes an edge. `part of` is deliberately **not** an edge: generated files are roots, so a `part of 'x.dart'` edge would keep every unused `@freezed`/`@JsonSerializable` model alive. The host's `part 'x.g.dart'` line already links the pair. `package:<name>/x` resolves through the `name:` in each `pubspec.yaml`; relative URIs resolve against the importing file (inside `lib/`, extra `../` segments are clamped at the package's `lib/` folder, exactly as Dart does, so `lib/a/b/c.dart` importing `../../../x.dart` means `lib/x.dart`); `dart:` and external packages are ignored.
 - **Production roots**: `lib/main*.dart`, any non-generated `lib/` file that declares a top-level `main(` (flavor targets such as `lib/flavors/main_dev.dart`, tool entry points), everything under `bin/`, **every generated file** (`*.g.dart`, `*.freezed.dart`, `*.gr.dart`, `*.mocks.dart`, `*.config.dart`, `*.gen.dart`, `app_localizations*.dart`, and anything under a `gen/` or `generated/` folder), and, for a publishable package (no `publish_to: none`, and not an app: a sub-project with `android/`, `ios/`, `web/`, `macos/`, `linux/` or `windows/` folders is an app unless it is a plugin), the barrel and every `lib/` file outside `lib/src/`.
 - **Test roots**: anything that is not under `lib/` or `bin/` (`test/`, `integration_test/`, `tool/`, `example/`). Test files are never reported.
 - **Ignored files are roots**: a file matched by `.unused-audit-ignore` (a `file:` entry, an uncategorized path or glob, or a directory ending in `/`) counts as a production root, so everything it imports stays reachable. Without this, ignoring `a.dart` would leave `b.dart` (imported only by `a.dart`) reported as `certain` and deletable.
@@ -27,8 +27,8 @@ rgw -N --no-heading -g 'pubspec.yaml' $EX '^name:\s*(\S+)' -r '$1' | awk -F: '{d
 rgw -l -g 'pubspec.yaml' $EX '^publish_to:\s*[\x27"]?none' | awk '{d=$0; sub(/\/?pubspec.yaml$/,"",d); if(d=="")d="."; print d}' > $UA/private.txt
 # an app (has android/ ios/ web/ macos/ linux/ windows/ and is not a plugin) is never "publishable API", even without publish_to: none
 cut -f2 $UA/pkgs.txt | while read -r d; do grep -q '^  plugin:' "$d/pubspec.yaml" && continue; for p in android ios web macos linux windows; do [ -d "$d/$p" ] && { echo "$d" >> $UA/private.txt; break; }; done; done
-# 3. directives: file:uri (import, export, part, part of, conditional imports)
-{ rgw -N --no-heading --with-filename -o -g '*.dart' $EX "^\s*(?:part\s+of|import|export|part)\s+['\"]([^'\"]+)['\"]" -r '$1'
+# 3. directives: file:uri (import, export, part, conditional imports; `part of` excluded on purpose)
+{ rgw -N --no-heading --with-filename -o -g '*.dart' $EX "^\s*(?:import|export|part)\s+['\"]([^'\"]+)['\"]" -r '$1'
   rgw -N --no-heading --with-filename -o -g '*.dart' $EX "\bif\s*\([^)]*\)\s*['\"]([^'\"]+)['\"]" -r '$1'; } > $UA/directives.txt
 # 3b. files that declare a top-level main(): entry points (flavor targets, tools) are always production roots
 rgw -l -g '*.dart' $EX '^(?:[A-Za-z_<>?]+\s+)?main\s*\(' > $UA/mains.txt
@@ -106,4 +106,4 @@ For every reported file the verify step searches `rg -F --hidden --no-ignore -g 
 
 - Run from the workspace root; sub-projects are found from their `pubspec.yaml`.
 - An `import` whose URI sits on a different line than the keyword (rare; `dart format` does not produce it) is missed, so a file imported only that way would be reported as unreachable. The verify step catches it: search `rg -F "<basename>"` for every reported file before it is listed as `certain` or deleted.
-- `part of library.name;` (dotted name form) has no URI; the host's `part` line already links the two files.
+- `part of` lines are not parsed (neither the URI form nor the dotted `part of library.name;` form); the host's `part` line already links the two files, and counting `part of` would make generated files keep their unused models reachable.
