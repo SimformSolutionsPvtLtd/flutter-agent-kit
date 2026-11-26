@@ -219,4 +219,4 @@ Please include your Flutter versions (from → to), project shape (single app / 
 
 ## License
 
-_To be added before the repository is made public._
+This project is licensed under the MIT License - see the [LICENSE](../../LICENSE) file for details.

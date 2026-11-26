@@ -70,4 +70,4 @@ Issues and pull requests are welcome. Please open an issue first for a new skill
 
 ## License
 
-_To be added before the repository is made public._
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

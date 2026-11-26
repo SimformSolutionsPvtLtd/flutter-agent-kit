@@ -224,4 +224,4 @@ Please include the project shape (single app / packages / Melos), the agent, the
 
 ## License
 
-_To be added before the repository is made public._
+This project is licensed under the MIT License - see the [LICENSE](../../LICENSE) file for details.
