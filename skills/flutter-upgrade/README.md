@@ -33,7 +33,7 @@ It handles:
 
 - **Project shapes** — single app, app + local packages, Melos monorepos (upgrade order follows the local dependency graph)
 - **Dependencies** — SDK constraints, `pub` conflicts, changelog checks for major jumps, `dependency_overrides` only as a last resort
-- **Android** — AGP, Gradle wrapper, Kotlin, JDK, `compileSdk` / `targetSdk` / `minSdk`, namespace, Groovy → Kotlin DSL when the target version needs it, R8 / ProGuard rules
+- **Android** — AGP, Gradle wrapper, Kotlin, JDK, `compileSdk` / `targetSdk` / `minSdk`, namespace, Kotlin DSL migration is never done automatically (it renames files) and is listed under Optional follow-ups in the final report, R8 / ProGuard rules
 - **iOS / macOS** — deployment target, Swift version, Podfile, `project.pbxproj`, CocoaPods, Info.plist, entitlements, app extensions
 - **Web** — engine bootstrap in `index.html`, manifest, renderer configuration, service worker
 - **Windows** — CMake, runner, Visual Studio project
