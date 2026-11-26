@@ -388,9 +388,11 @@ Read `.flutter-upgrade-context.md` and check the **Platform Map** to determine w
 
 **Parallel mode** — launch ALL detected platform sub-agents **simultaneously, by calling the Agent tool multiple times in a SINGLE response**. Do NOT call them one-by-one in separate responses. For each detected platform:
 - `subagent_type` = `"general-purpose"`
-- `prompt` = `"Read '<instruction file>' and follow it exactly as your instructions. Then read '.flutter-upgrade-context.md' from the project root and <task> for every app sub-project listed in the context file."`
+- `prompt` = `"PARALLEL MODE: other platform agents are editing this project at the same time. Do NOT write to .flutter-upgrade-context.md and do NOT run flutter pub get; only read the context file and return your JSON summary. Read '<instruction file>' and follow it exactly as your instructions. Then read '.flutter-upgrade-context.md' from the project root and <task> for every app sub-project listed in the context file."`
 
-Wait for ALL platform agents to complete, then consolidate their results into `.flutter-upgrade-context.md`: append each platform's results under `## Change Log` and mark each platform complete in the Phase Completion checklist.
+Platform agents never write the context file or run `flutter pub get` in parallel mode, so there are no concurrent writes. Wait for ALL platform agents to complete, then, as the orchestrator and the only writer:
+1. Write each agent's JSON summary into `.flutter-upgrade-context.md` (append each platform's results under `## Change Log`, in the format given in its instruction file's *Update Context File* section) and mark each platform complete in the Phase Completion checklist. A platform whose agent failed or returned no valid JSON is not marked complete.
+2. Run `flutter pub get` (or `melos run getAll`) **once**, using Bash. It must succeed; if it fails, fix it before Phase 3.
 
 **Sequential mode** — for each detected platform, in the order of the table: read its instruction file, follow it exactly, and confirm the platform is marked complete in the context file before starting the next one.
 
