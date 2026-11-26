@@ -193,6 +193,10 @@ Write a comprehensive summary to the console. Read the context file for all accu
 ### Performance Improvements Available
 - (research new Flutter version changelog for key gains)
 
+### Optional Follow-ups
+Things the upgrade deliberately did not do because they restructure files. List each with its app path, or write "none":
+- Android Kotlin DSL migration (`build.gradle` → `build.gradle.kts`) for every app whose context entry says `Kotlin DSL follow-up: suggested`. Not applied; do it separately if wanted.
+
 ### Suggested Manual Testing Checklist
 - [ ] App launch on all target platforms
 - [ ] Authentication flow
