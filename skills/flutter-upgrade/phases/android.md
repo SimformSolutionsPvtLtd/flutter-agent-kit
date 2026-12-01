@@ -35,12 +35,14 @@ Loop over every app path that has Android in the Platform Map. For each app:
 
 | Item | Action |
 |------|--------|
-| `compileSdk` | Update to latest stable Android API level compatible with target Flutter |
-| `targetSdk` | Update to match `compileSdk` or latest stable |
-| `minSdk` | Update to Flutter's minimum requirement, or higher if dependencies require it |
+| `compileSdk` | Set to the approved value from **Approved Android SDK levels** in the context file |
+| `targetSdk` | Set to the approved value from **Approved Android SDK levels** in the context file |
+| `minSdk` | Set to the approved value from **Approved Android SDK levels** in the context file |
 | AGP (Android Gradle Plugin) | Update to latest stable version compatible with target Flutter |
 | Kotlin version | Update to latest stable compatible with AGP version |
 | Gradle version | Update to latest stable compatible with AGP version |
+
+**SDK levels are never changed on your own.** If the approved value equals the current value, leave it untouched. If the context file has no approved value for an app, leave all three levels as they are and report them as `skipped (not approved)`. If the build fails because an SDK level is too low or too high, do not fix it by editing the level: stop, report the exact error and the value you think is needed, and let the orchestrator ask the user.
 
 ## 3. Gradle Wrapper
 
@@ -94,9 +96,9 @@ Append the following to `.flutter-upgrade-context.md` under `## Android Upgrade 
     - AGP: [old] → [new]
     - Kotlin: [old] → [new]
     - Gradle: [old] → [new]
-    - compileSdk: [old] → [new]
-    - targetSdk: [old] → [new]
-    - minSdk: [old] → [new]
+    - compileSdk: [old] → [new] / unchanged / skipped (not approved)
+    - targetSdk: [old] → [new] / unchanged / skipped (not approved)
+    - minSdk: [old] → [new] / unchanged / skipped (not approved)
     - Build system: Groovy / Kotlin DSL (kept as is, never migrated)
     - Kotlin DSL follow-up: suggested / not needed
     - Namespace: added / already present / not required

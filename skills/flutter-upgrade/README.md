@@ -150,6 +150,7 @@ The skill discovers the project, writes `.flutter-upgrade-context.md`, and shows
 | Option | Choices | Default |
 |---|---|---|
 | **Upgrade scope** | **Compatible** — latest version within each dependency's current major; a new major only when the target SDK or another upgrade requires it<br>**Required only** — change only what fails to resolve or compile on the target SDK<br>**Latest major** — every dependency to its latest version, including major jumps | Compatible |
+| **Android SDK levels** | Per Android app, `compileSdk`, `targetSdk` and `minSdk` are shown as current → proposed. Proposed differs from current only when the target Flutter or a dependency requires it. Accept, keep current, or give your own value for each. | As proposed |
 | **Upgrade branch** | Create `flutter-upgrade/<version>` before changing anything | Yes |
 | **Sort dependencies** | Sort `pubspec.yaml` entries alphabetically | No (keeps the diff small) |
 
@@ -166,6 +167,7 @@ Reply **yes** to accept the defaults, or say which options to change.
 - **Clean tree first** — the skill stops if you have uncommitted changes and asks you to commit or stash them.
 - **Rollback point** — the starting branch and commit are recorded in the context file.
 - **Upgrade branch** — offered by default, so your original branch stays untouched.
+- **No silent Android SDK level changes** — `compileSdk`, `targetSdk` and `minSdk` change only to the values you approved.
 - **No global SDK changes without asking** — if you don't use a version manager, switching Flutter affects every project on your machine, so the skill asks first.
 - **No commits, pushes or stashes** — you review the diff and commit yourself.
 - **Context file stays local** — `.flutter-upgrade-context.md` is added to `.gitignore`. Delete it when you are done.
