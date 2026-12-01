@@ -95,4 +95,4 @@ Any hit demotes the item to `likely` and the hit is shown as the reason. For `dy
 ## Pitfalls
 
 - Paths in `pubspec.yaml` written as maps (`- path: x` with `flavors:`) are supported only for the `path:` value.
-- Flutter's asset variants (`2.0x/`, `3.0x/` folders) are declared by the base path; a variant file that is not a declared entry is not listed.
+- Flutter's asset variants (`2.0x/`, `3.0x/` folders) are declared by the base path; a variant file that is not a declared entry is not listed. When the base file is deleted (`SKILL.md` Step 6.4), its variants are found and deleted with it as companions.

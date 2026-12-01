@@ -175,6 +175,7 @@ Paths are relative to the workspace root, the folder you run the skill from, not
 
 - **Report first** — the scan is read-only. Nothing is changed until you approve a specific list.
 - **Deletable kinds** — only **files, assets (with their `pubspec.yaml` entries) and packages**. Code, constants and l10n keys are report-only.
+- **Asset variants go with the base file** — the `2.0x/` and `3.0x/` copies of an asset are listed as companions in the approval list and deleted together with it, so no orphans are left behind.
 - **`likely` items one by one** — never deleted in bulk.
 - **Clean tree and branch** — before deleting, the skill checks the git state and offers a branch.
 - **Check after deleting** — it runs `dart analyze` and stops with a restore option if new errors appear. `dart analyze` cannot see a deleted asset or a package needed only by native code, so build and run the app too.
