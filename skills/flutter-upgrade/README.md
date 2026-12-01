@@ -20,7 +20,7 @@ Step 1  Check Flutter environment ─ current version, FVM / puro / asdf / mise
 Step 2  Discover the project ────── apps, local packages, Melos, platforms, version style
 Step 3  Collect baseline ────────── pubspec files, pub outdated, native configs
 Step 4  Impact analysis ─────────── breaking changes, deprecations, stale packages, risk
-Step 5  Write context file ──────── .flutter-upgrade-context.md (added to .gitignore)
+Step 5  Write context file ──────── .flutter-upgrade-context.md (excluded locally via .git/info/exclude)
 Step 6  ✋ Plan + options ────────── you approve, choose scope and branch
 Step 7  Run the pipeline
           Phase 1  Dependencies
@@ -143,7 +143,7 @@ Leave out the version to target the latest stable release.
 Upgrade this Flutter project to 3.35.0 using the flutter-upgrade skill.
 ```
 
-The skill discovers the project, writes `.flutter-upgrade-context.md`, and shows you the plan. **Nothing in your project is changed until you approve** (apart from the context file and its `.gitignore` entry).
+The skill discovers the project, writes `.flutter-upgrade-context.md`, and shows you the plan. **Nothing in your project is changed until you approve** (apart from the context file and its local `.git/info/exclude` entry, neither of which is tracked by git).
 
 ## Options at the approval step
 
@@ -174,7 +174,7 @@ Reply **yes** to accept the defaults, or say which options to change.
 - **No silent Android SDK level changes** — `compileSdk`, `targetSdk` and `minSdk` change only to the values you approved.
 - **No global SDK changes without asking** — if you don't use a version manager, switching Flutter affects every project on your machine, so the skill asks first.
 - **No commits, pushes or stashes** — you review the diff and commit yourself.
-- **Context file stays local** — `.flutter-upgrade-context.md` is added to `.gitignore`. Delete it when you are done.
+- **Context file stays local** — `.flutter-upgrade-context.md` is added to `.git/info/exclude` (local to your clone, so no tracked file changes). Delete it when you are done.
 
 To undo an upgrade made on the upgrade branch, switch back to your original branch:
 

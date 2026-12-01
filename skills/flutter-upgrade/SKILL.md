@@ -281,12 +281,14 @@ Create `.flutter-upgrade-context.md` in the **project root** with the following 
 Right after creating the context file, make sure it is ignored by git (skip if Step 0 found no git repository):
 
 1. Run `git check-ignore -q .flutter-upgrade-context.md` using Bash.
-2. If it is **not** ignored, append it to the project root `.gitignore` (create the file if it does not exist):
-   ```
-   # flutter-upgrade skill working file
-   .flutter-upgrade-context.md
-   ```
-3. Note in the plan summary that `.gitignore` was updated, so the user is not surprised by the diff.
+2. If it is **not** ignored, add it to the repository's **local exclude file**, never to `.gitignore` (a tracked file must not change before the user approves the plan):
+   - Get the path with `git rev-parse --git-path info/exclude` (this also works when `.git` is a file, as in worktrees and submodules). Create the file and its folder if they do not exist.
+   - Append:
+     ```
+     # flutter-upgrade skill working file
+     .flutter-upgrade-context.md
+     ```
+3. Tell the user in the plan summary that the context file is excluded locally through `.git/info/exclude`. It never shows in `git status` or in the diff, and teammates are not affected.
 
 ---
 
@@ -303,7 +305,7 @@ Present the following to the user for approval:
 ### Environment
 - SDK switch: [e.g. `fvm use 3.35.0` / **global `flutter upgrade` — affects every project on this machine**]
 - Execution mode: parallel (sub-agents) / sequential (same session)
-- Git: starting branch `[branch]` at `[sha]`; `.flutter-upgrade-context.md` added to `.gitignore` [if it was]
+- Git: starting branch `[branch]` at `[sha]`; `.flutter-upgrade-context.md` excluded locally via `.git/info/exclude` [if it was added]
 
 ### Project Structure
 - Type: [monorepo / single-with-packages / simple]
@@ -505,7 +507,7 @@ Next steps:
 | Bash | Terminal commands (`git status`, `flutter --version`, `find`, `flutter pub deps`, `fvm list`) |
 | Read | Read any project file or context file |
 | Write | Create `.flutter-upgrade-context.md` (Step 5) |
-| Edit | Update `.flutter-upgrade-context.md` and `.gitignore` |
+| Edit | Update `.flutter-upgrade-context.md` |
 | WebFetch | Research Flutter release notes and migration guides |
 | Agent | Launch phase sub-agents (parallel mode only) |
 
