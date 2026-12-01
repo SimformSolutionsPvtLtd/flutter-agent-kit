@@ -126,7 +126,11 @@ Gather the following in parallel where possible:
    - Removed or deprecated APIs
    - Performance improvements
 3. Flag **stale packages** (latest release > 2 years old) with suggested alternatives.
-4. Assess risk level: Low / Medium / High with rationale.
+4. For every Android app, work out the **proposed** `compileSdk`, `targetSdk` and `minSdk` (the Android SDK levels are never changed without approval):
+   - **Proposed = current** unless the target Flutter version or an upgraded dependency *requires* a different value (for example, the target Flutter's Android template needs a higher `compileSdk`, or a dependency declares a higher `minSdk`). Record the reason.
+   - Do **not** propose optional bumps (such as "latest stable `targetSdk`") on your own.
+   - A `targetSdk` change that follows from a required `compileSdk` change is still shown separately, so the user can accept or reject it.
+5. Assess risk level: Low / Medium / High with rationale.
 
 ---
 
@@ -160,6 +164,12 @@ Create `.flutter-upgrade-context.md` in the **project root** with the following 
 - **Upgrade scope**: required / compatible / latest-major
 - **Sort dependencies alphabetically**: yes / no
 - **Version constraint style**: keep existing (see Project Conventions)
+
+### Approved Android SDK levels (chosen at approval gate)
+<!-- One row per Android app. Phase agents set ONLY these values and never change an SDK level that is not listed here. -->
+| App | compileSdk | targetSdk | minSdk |
+|-----|------------|-----------|--------|
+| [app_path] | [approved value] | [approved value] | [approved value] |
 
 ## Project Structure
 - **Type**: monorepo / single-with-packages / simple
@@ -293,12 +303,23 @@ Present the following to the user for approval:
 
 For the chosen scope, show: packages to change [count], major version jumps [count], stale packages flagged [count].
 
+### Android SDK Levels — approve per app
+_(only if Android apps were detected)_
+
+| App | Setting | Current | Proposed | Why |
+|-----|---------|---------|----------|-----|
+| [app_path] | `compileSdk` | XX | XX | [required by target Flutter / unchanged] |
+| [app_path] | `targetSdk` | XX | XX | [required by compileSdk / dependency / unchanged] |
+| [app_path] | `minSdk` | XX | XX | [required by Flutter / dependency / unchanged] |
+
+Where Proposed equals Current, nothing is changed. The user can accept, keep the current value, or give a different value for any row.
+
 ### Other Options
 - **Create upgrade branch** `flutter-upgrade/<target-version>` before making changes? (recommended: yes)
 - **Sort dependencies alphabetically** in every `pubspec.yaml`? (default: no — keeps the diff small)
 
 ### Platform Upgrades Needed
-- Android: [X apps] — AGP, Kotlin, Gradle, SDK levels
+- Android: [X apps] — AGP, Kotlin, Gradle, SDK levels (as approved above)
 - iOS: [X apps] — deployment target, Swift, pods
 - Web: [X apps] — engine bootstrap, manifest
 - macOS: [X apps] — deployment target, pods
@@ -332,12 +353,12 @@ Orchestrator (this step) ✅
 ---
 
 > **APPROVAL GATE**: Present the plan above and **STOP**. Ask the user:
-> "Ready to start the upgrade? Reply **yes** to use the defaults (scope: Compatible, create upgrade branch, keep dependency order), or tell me which options to change."
+> "Ready to start the upgrade? Reply **yes** to use the defaults (scope: Compatible, create upgrade branch, keep dependency order, Android SDK levels as proposed above), or tell me which options to change."
 >
 > **Wait for user approval before proceeding to Step 7.**
 
 After approval:
-1. Write the chosen options into the **Upgrade Options** and **Git** sections of `.flutter-upgrade-context.md`.
+1. Write the chosen options into the **Upgrade Options** and **Git** sections of `.flutter-upgrade-context.md`, including the approved values in **Approved Android SDK levels**.
 2. If the user chose an upgrade branch, run `git switch -c flutter-upgrade/<target-version>` using Bash.
 3. Switch the SDK as approved (version manager command, or the global switch the user agreed to), then run `flutter --version` to confirm the target version is active.
 
