@@ -120,7 +120,7 @@ Future<void> f() async {
    - Otherwise: `dart run build_runner build --delete-conflicting-outputs` per package.
 4. Run localization generation if applicable:
    - Check for `intl_utils` or `flutter_localizations` setup.
-   - Run `flutter pub run intl_utils:generate` or equivalent.
+   - Run `dart run intl_utils:generate` or equivalent.
 5. Run asset generation if applicable:
    - Check for `flutter_gen` in dependencies.
    - Run `dart run build_runner build` or `melos run genAll`.

@@ -89,8 +89,7 @@ rm -rf "$UA"
 Then:
 
 1. Remove every line whose `path` matches `.unused-audit-ignore` (`file:<path>`, a glob, or a directory ending in `/`).
-2. Delete the temp dir (`rm -rf "$UA"`).
-3. Items still reported become the file list. **Symbols declared inside a reported file are not reported again** by `code.md`; the file item covers them.
+2. Items still reported become the file list. **Symbols declared inside a reported file are not reported again** by `code.md`; the file item covers them.
 
 ## Reasons and confidence
 
