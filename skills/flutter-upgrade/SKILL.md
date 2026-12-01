@@ -114,6 +114,16 @@ Gather the following in parallel where possible:
 | Web config (per app) | Read `web/index.html` |
 | macOS config (per app) | Read `macos/Podfile`, `macos/Runner.xcodeproj/project.pbxproj` |
 | Windows config (per app) | Read `windows/CMakeLists.txt` |
+| Analyzer baseline (per sub-project) | `flutter analyze` on the unchanged project, see below |
+
+### Analyzer baseline
+
+Run `flutter analyze` in every sub-project **before anything is changed**, on the current SDK, and count the issues by severity (`error`, `warning`, `info`) and by rule (the last field of each line, for example `deprecated_member_use`). Record the counts under **Analyzer Baseline** in the context file. Keep counts only, not the full output.
+
+- **Errors found** → **STOP**. The project must compile before the upgrade, otherwise errors the upgrade causes cannot be told apart from old ones. Show the errors per sub-project and ask the user to fix them first, or to explicitly confirm they want to continue (then record "baseline has errors" in the context file).
+- **Analysis cannot run** (for example dependencies do not resolve on the current SDK) → record `unavailable` for that sub-project, say so in the plan summary, and treat the baseline as unknown: Phase 3 then cannot tell new issues from old ones, so it asks the user how to proceed instead of guessing.
+- **Warnings and infos are not a reason to stop.** They are the baseline: Phase 3 must not add to them.
+- If the user continued on a dirty git tree (Step 0), note in the context file that the baseline includes their uncommitted changes.
 
 ---
 
@@ -164,6 +174,8 @@ Create `.flutter-upgrade-context.md` in the **project root** with the following 
 - **Upgrade scope**: required / compatible / latest-major
 - **Sort dependencies alphabetically**: yes / no
 - **Version constraint style**: keep existing (see Project Conventions)
+- **Clean existing lints and hints**: yes / no (default no)
+- **Require a clean analyzer before starting**: yes / no (default no)
 
 ### Approved Android SDK levels (chosen at approval gate)
 <!-- One row per Android app. Phase agents set ONLY these values and never change an SDK level that is not listed here. -->
@@ -200,6 +212,16 @@ Create `.flutter-upgrade-context.md` in the **project root** with the following 
 | dio | ^5.3.2 | 5.3.2 | 5.8.0 | dependencies |
 | build_runner | ^2.4.6 | 2.4.6 | 2.5.4 | dev_dependencies |
 <!-- Repeat for each pubspec.yaml -->
+
+## Analyzer Baseline
+<!-- `flutter analyze` on the unchanged project. Counts only. Phase 3 compares against this. -->
+| Sub-project | Errors | Warnings | Infos | Notes |
+|-------------|--------|----------|-------|-------|
+| [path] | 0 | N | N | [or "unavailable: reason" / "baseline has errors, user confirmed"] |
+
+### Baseline per rule
+<!-- One line per sub-project: rule: count, rule: count. Only warnings and infos. -->
+- [path]: deprecated_member_use: N, prefer_const_constructors: N
 
 ## Native Config Baseline
 ### Android — [app_path]
@@ -314,7 +336,16 @@ _(only if Android apps were detected)_
 
 Where Proposed equals Current, nothing is changed. The user can accept, keep the current value, or give a different value for any row.
 
+### Analyzer Baseline
+| Sub-project | Errors | Warnings | Infos |
+|-------------|--------|----------|-------|
+| (from Step 3) | 0 | N | N |
+
+Required after the upgrade: **zero errors, and no new warnings or deprecations** compared with this baseline.
+
 ### Other Options
+- **Clean existing lints and hints** (the warnings and infos above)? (default: no — they stay as they are, which keeps the diff to what the upgrade needs. If yes, `dart fix --apply` runs and Phase 3 also fixes them.)
+- **Require a clean analyzer before starting**? (default: no. If yes and the baseline has any warning or info, stop here and ask the user to clean them first.)
 - **Create upgrade branch** `flutter-upgrade/<target-version>` before making changes? (recommended: yes)
 - **Sort dependencies alphabetically** in every `pubspec.yaml`? (default: no — keeps the diff small)
 
@@ -428,7 +459,7 @@ Starts only after ALL Phase 2 platforms are complete.
 - `prompt` = the text below (replace `<SKILL_DIR>` with the real absolute path):
 
 ```
-Read '<SKILL_DIR>/phases/fixes-verify.md' and follow it exactly as your instructions. Then read `.flutter-upgrade-context.md` from the project root. Proceed with: dart fix auto-apply, exhaustive flutter analyze loop until zero errors/warnings/hints, code generation (build_runner, intl, flutter_gen), build verification for all detected platforms, test execution, and produce the final upgrade report.
+Read '<SKILL_DIR>/phases/fixes-verify.md' and follow it exactly as your instructions. Then read `.flutter-upgrade-context.md` from the project root. Proceed with: dart fix auto-apply only if the user opted into cleaning existing lints, flutter analyze loop until zero errors and no new warnings or deprecations against the Analyzer Baseline (existing warnings and infos only if the user opted in; stop after 3 rounds without progress and log what is left under Unresolved Items), code generation (build_runner, intl, flutter_gen), build verification for all detected platforms, test execution, and produce the final upgrade report.
 ```
 
 **Sequential mode** — read `<SKILL_DIR>/phases/fixes-verify.md` and follow it exactly.
@@ -452,7 +483,7 @@ After Phase 3 completes:
 🌿 Branch: [upgrade branch or starting branch] (rollback point: [sha])
 📁 Context file: .flutter-upgrade-context.md (full change log inside, git-ignored)
 📊 Platforms upgraded: [list]
-🔍 flutter analyze: [errors] errors, [warnings] warnings, [infos] infos
+🔍 flutter analyze: [errors] errors, [warnings] warnings, [infos] infos (baseline: [errors] / [warnings] / [infos])
 ⚠️ Unresolved items: [count, or "none"]
 
 Full report is in the Fixes & Verify output above.
