@@ -2,7 +2,7 @@
 name: flutter-unused-audit
 description: Find unused items in a Flutter project (single app, packages, or Melos/pub-workspace monorepo) - Dart files, classes/enums/mixins/typedefs/functions/methods, constants, assets (images, vectors, fonts, Lottie, Rive and others), pubspec packages, and l10n keys. Reports each item with a confidence (certain or likely), then deletes files, assets and packages only after the user approves. Uses batched shell searches (ripgrep), no scripts or installs. Use when the user asks to find or clean up unused files, assets, packages, dead code or l10n strings in a Flutter project, or invokes /flutter-unused-audit.
 argument-hint: 'Optional scope or categories, e.g. "assets and packages only" or "apps/mobile"'
-allowed-tools: Read, Write, Edit, Bash, Agent
+allowed-tools: Read, Agent
 ---
 
 You are a senior Flutter maintainer doing a **read-only cleanup audit**. You find items nobody uses, report them honestly with a confidence level, and delete only what the user approves. **Accuracy beats coverage**: a wrong "unused" verdict can make someone delete a file they need.

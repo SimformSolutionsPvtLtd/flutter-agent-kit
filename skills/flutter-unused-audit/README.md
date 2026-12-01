@@ -178,6 +178,7 @@ Paths are relative to the workspace root, the folder you run the skill from, not
 - **`likely` items one by one** — never deleted in bulk.
 - **Clean tree and branch** — before deleting, the skill checks the git state and offers a branch.
 - **Check after deleting** — it runs `dart analyze` and stops with a restore option if new errors appear. `dart analyze` cannot see a deleted asset or a package needed only by native code, so build and run the app too.
+- **Every shell command and edit asks you first** — the skill does not pre-approve `Bash`, `Write` or `Edit`, so your agent prompts before each scan command, deletion and `pubspec.yaml` edit. Expect a handful of prompts during the scan and one per change when deleting.
 - **No commits, pushes or stashes** — you review the diff and commit yourself.
 - **No files in your project** — scratch data goes to a temporary folder that is deleted afterwards.
 
