@@ -1,5 +1,7 @@
 # Flutter Agent Kit
 
+![Flutter Agent Kit: let your AI agent handle the Flutter chores](assets/banner.webp)
+
 Open-source agent skills and custom agents for Flutter development, from [Simform](https://github.com/SimformSolutionsPvtLtd). We publish one at a time.
 
 Skills work with **Claude Code, Cursor, GitHub Copilot, Codex** and other agents that support [Agent Skills](https://github.com/vercel-labs/skills).
