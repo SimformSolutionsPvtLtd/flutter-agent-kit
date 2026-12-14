@@ -1,13 +1,13 @@
 # Flutter Unused Audit Skill
 
-> Part of [Flutter Agent Kit](../../README.md), Simform's open-source skills and agents for Flutter.
+> Part of [Flutter AI Skills](../../README.md), Simform's open-source skills and agents for Flutter.
 
 An agent skill that finds unused items in a Flutter project — Dart files, code, constants, assets, packages and localization keys — reports each one with a confidence level, and deletes files, assets and packages only after you approve. Run it every couple of weeks to catch leftovers from recent work.
 
 Works with **Claude Code, Cursor, GitHub Copilot, Codex** and other agents that support [Agent Skills](https://github.com/vercel-labs/skills).
 
 ```bash
-npx skills add SimformSolutionsPvtLtd/flutter-agent-kit --skill flutter-unused-audit
+npx skills add SimformSolutionsPvtLtd/flutter-ai-skills --skill flutter-unused-audit
 ```
 
 ---
@@ -52,7 +52,7 @@ There are no scripts to install. The skill is Markdown instructions: `SKILL.md` 
 Open a terminal **in the root of your Flutter project** (`cd` into it first) and run:
 
 ```bash
-npx skills add SimformSolutionsPvtLtd/flutter-agent-kit --skill flutter-unused-audit
+npx skills add SimformSolutionsPvtLtd/flutter-ai-skills --skill flutter-unused-audit
 ```
 
 > The skill is installed into the **current folder**. If you run the command from somewhere else, such as your home folder, the skill is installed there instead of in your project.
@@ -68,18 +68,18 @@ Useful flags:
 
 ```bash
 # install for specific agents only
-npx skills add SimformSolutionsPvtLtd/flutter-agent-kit --skill flutter-unused-audit -a claude-code -a cursor
+npx skills add SimformSolutionsPvtLtd/flutter-ai-skills --skill flutter-unused-audit -a claude-code -a cursor
 ```
 
 ```bash
 # install for your user (all projects) instead of this project;
 # Claude Code gets it in ~/.claude/skills/
-npx skills add SimformSolutionsPvtLtd/flutter-agent-kit --skill flutter-unused-audit --global
+npx skills add SimformSolutionsPvtLtd/flutter-ai-skills --skill flutter-unused-audit --global
 ```
 
 ```bash
 # see what is in the repo without installing
-npx skills add SimformSolutionsPvtLtd/flutter-agent-kit --list
+npx skills add SimformSolutionsPvtLtd/flutter-ai-skills --list
 ```
 
 Update or remove later (add `-g` for a `--global` install):
@@ -97,7 +97,7 @@ npx skills remove flutter-unused-audit
 `npx skills use` loads the skill for a single run and leaves nothing behind. Run it from your Flutter project root:
 
 ```bash
-npx skills use SimformSolutionsPvtLtd/flutter-agent-kit@flutter-unused-audit --agent claude-code
+npx skills use SimformSolutionsPvtLtd/flutter-ai-skills@flutter-unused-audit --agent claude-code
 ```
 
 Without `--agent`, it prints the skill as a prompt you can paste into any agent.
@@ -110,11 +110,11 @@ Without `--agent`, it prints the skill as a prompt you can paste into any agent.
 Copy the whole `skills/flutter-unused-audit/` folder — including `references/` — into your agent's skills directory:
 
 ```bash
-git clone https://github.com/SimformSolutionsPvtLtd/flutter-agent-kit.git
+git clone https://github.com/SimformSolutionsPvtLtd/flutter-ai-skills.git
 ```
 
 ```bash
-cp -r flutter-agent-kit/skills/flutter-unused-audit .claude/skills/
+cp -r flutter-ai-skills/skills/flutter-unused-audit .claude/skills/
 ```
 
 Use `.agents/skills/` for Cursor, GitHub Copilot and Codex, or `~/.claude/skills/` for a user-level Claude Code install.
